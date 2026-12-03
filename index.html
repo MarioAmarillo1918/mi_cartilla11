@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mi Cartilla - Sistema Completo de Vacunación</title>
 <style>
+  html {
+    font-size: 16px;
+  }
   * { box-sizing: border-box; }
   body {
     margin: 0;
@@ -12,12 +15,77 @@
     color: #222;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     line-height: 1.45;
+    font-size: 1rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
   a { color: #1f5f56; text-decoration: none; }
   a:hover { color: #123a34; }
   button { cursor: pointer; font-family: inherit; transition: transform 0.08s ease, background-color 0.15s ease; }
   button:active { transform: scale(0.98); }
   .oculto { display: none !important; }
+
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 32px;
+    background: #ffffff;
+    border-bottom: 2px solid #222;
+  }
+  .brand-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.375rem;
+    font-weight: 800;
+    color: #222;
+  }
+  .brand-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    background: #1f7a6d;
+    color: #fff;
+    font-size: 1rem;
+  }
+  .estado-sync {
+    font-size: 0.8125rem;
+    color: #1f5f56;
+    font-weight: 600;
+    margin-right: 4px;
+  }
+  .grupo-accesibilidad {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px;
+    border: 1.5px solid #222;
+    border-radius: 7px;
+    background: #f4f4f1;
+  }
+  .btn-tamano {
+    min-height: 34px;
+    padding: 0 9px;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    border-radius: 5px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #222;
+  }
+  .btn-tamano:hover {
+    background: #e5e7eb;
+  }
+  .btn-tamano.activo {
+    background: #1f7a6d;
+    color: #ffffff;
+    border-color: #16594f;
+  }
 
   .card {
     background: #ffffff;
@@ -26,6 +94,12 @@
     padding: 20px;
     box-shadow: 0 3px 0 rgba(34, 34, 34, 0.06);
   }
+  .texto-suave { color: #444; }
+  .texto-tenue { color: #555; }
+  .borde-inferior { border-bottom: 1px solid #e5e7eb; }
+  .borde-principal { border-bottom: 2px solid #222; }
+  .separador-hr { border: none; border-top: 1px solid #e5e7eb; margin: 0; }
+
   .btn-primario {
     background: #1f7a6d;
     color: #ffffff;
@@ -62,7 +136,7 @@
   .input-control {
     min-height: 44px;
     padding: 0 12px;
-    font-size: 16px;
+    font-size: 1rem;
     font-family: inherit;
     color: #222;
     border: 2px solid #888;
@@ -90,7 +164,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 12.5px;
+    font-size: 0.8125rem;
   }
   .dosis-mes {
     font-weight: 700;
@@ -98,7 +172,7 @@
   }
   .date-dosis {
     padding: 4px 8px;
-    font-size: 12px;
+    font-size: 0.75rem;
     font-family: inherit;
     color: #222;
     border: 1.5px solid #888;
@@ -130,7 +204,7 @@
     border: 1px solid #d0d5dd;
     padding: 10px 12px;
     text-align: left;
-    font-size: 13px;
+    font-size: 0.8125rem;
     vertical-align: top;
   }
   th {
@@ -145,7 +219,7 @@
     display: inline-block;
     padding: 4px 10px;
     border-radius: 20px;
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 700;
     white-space: nowrap;
   }
@@ -154,7 +228,7 @@
     padding: 4px 8px;
     border-radius: 5px;
     font-weight: 700;
-    font-size: 11.5px;
+    font-size: 0.75rem;
     line-height: 1.3;
   }
   .limite-ok { background: #e8f5e9; color: #1b5e20; border: 1px solid #a5d6a7; }
@@ -167,7 +241,7 @@
     background: #fff7ed;
     border: 1px solid #fdba74;
     color: #9a3412;
-    font-size: 11.5px;
+    font-size: 0.75rem;
     line-height: 1.35;
   }
   .error-fecha {
@@ -178,7 +252,7 @@
     border: 1px solid #fca5a5;
     color: #991b1b;
     font-weight: 600;
-    font-size: 11.5px;
+    font-size: 0.75rem;
     line-height: 1.35;
   }
 
@@ -201,20 +275,126 @@
     padding: 24px;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
   }
+
+  /* MODO OSCURO */
+  body.modo-oscuro {
+    background: #121615;
+    color: #edf2f0;
+  }
+  body.modo-oscuro a {
+    color: #5eead4;
+  }
+  body.modo-oscuro a:hover {
+    color: #99f6e4;
+  }
+  body.modo-oscuro .site-header {
+    background: #1a211f;
+    border-bottom-color: #364540;
+  }
+  body.modo-oscuro .brand-link {
+    color: #edf2f0;
+  }
+  body.modo-oscuro .estado-sync {
+    color: #5eead4;
+  }
+  body.modo-oscuro .grupo-accesibilidad {
+    background: #121615;
+    border-color: #3f514b;
+  }
+  body.modo-oscuro .btn-tamano {
+    color: #d8e2de;
+  }
+  body.modo-oscuro .btn-tamano:hover {
+    background: #27322e;
+  }
+  body.modo-oscuro .btn-tamano.activo {
+    background: #2a9d8f;
+    color: #0e1412;
+    border-color: #2a9d8f;
+  }
+  body.modo-oscuro .card,
+  body.modo-oscuro .modal-box {
+    background: #1a211f;
+    border-color: #364540;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  }
+  body.modo-oscuro .texto-suave { color: #c4d0cc; }
+  body.modo-oscuro .texto-tenue { color: #9fb0aa; }
+  body.modo-oscuro .borde-inferior { border-bottom-color: #2c3935; }
+  body.modo-oscuro .borde-principal { border-bottom-color: #364540; }
+  body.modo-oscuro .separador-hr { border-top-color: #2c3935; }
+  body.modo-oscuro .btn-secundario {
+    background: #232c29;
+    color: #edf2f0;
+    border-color: #485b55;
+  }
+  body.modo-oscuro .btn-secundario:hover {
+    background: #2e3a36;
+  }
+  body.modo-oscuro .btn-oscuro {
+    background: #2c3834;
+    color: #edf2f0;
+    border-color: #485b55;
+  }
+  body.modo-oscuro .btn-oscuro:hover {
+    background: #384742;
+  }
+  body.modo-oscuro .input-control,
+  body.modo-oscuro .date-dosis {
+    background: #131817;
+    color: #edf2f0;
+    border-color: #485b55;
+  }
+  body.modo-oscuro .input-control:focus,
+  body.modo-oscuro .date-dosis:focus {
+    border-color: #2dd4bf;
+    box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.2);
+  }
+  body.modo-oscuro .dosis-fila {
+    background: #141a18;
+    border-color: #2c3935;
+  }
+  body.modo-oscuro .dosis-mes {
+    color: #5eead4;
+  }
+  body.modo-oscuro .tabla-wrap {
+    background: #1a211f;
+    border-color: #364540;
+  }
+  body.modo-oscuro th {
+    background: #222c29;
+    color: #edf2f0;
+    border-color: #364540;
+    border-bottom: 2px solid #485b55;
+  }
+  body.modo-oscuro td {
+    border-color: #2c3935;
+  }
+  body.modo-oscuro tbody tr:hover {
+    background: #202926;
+  }
 </style>
 </head>
 <body>
 <div style="min-height: 100vh; display: flex; flex-direction: column;">
 
   <!-- ENCABEZADO -->
-  <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 32px; background: #ffffff; border-bottom: 2px solid #222;">
-    <a href="#" id="linkInicio" style="display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 800; color: #222;">
-      <span style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 6px; background: #1f7a6d; color: #fff; font-size: 16px;">+</span>
+  <header class="site-header">
+    <a href="#" id="linkInicio" class="brand-link">
+      <span class="brand-icon">+</span>
       <span>Mi Cartilla</span>
     </a>
     <nav style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
-      <span id="estadoSync" style="font-size: 13px; color: #1f5f56; font-weight: 600; margin-right: 6px;">Supabase conectado</span>
-      <button type="button" id="btnNavInicio" class="btn-oscuro" style="min-height: 42px; padding: 0 16px; font-size: 14px;">Perfil / Inicio</button>
+      <span id="estadoSync" class="estado-sync">Supabase conectado</span>
+
+      <div class="grupo-accesibilidad" role="group" aria-label="Tamaño de letra">
+        <button type="button" id="btnLetraMenor" class="btn-tamano" title="Reducir tamaño de letra">A-</button>
+        <button type="button" id="btnLetraNormal" class="btn-tamano activo" title="Tamaño de letra normal">A</button>
+        <button type="button" id="btnLetraMayor" class="btn-tamano" title="Aumentar tamaño de letra">A+</button>
+      </div>
+
+      <button type="button" id="btnModoOscuro" class="btn-secundario" style="min-height: 40px; padding: 0 13px; font-size: 0.875rem;">Modo oscuro</button>
+      <button type="button" id="btnNavInicio" class="btn-oscuro" style="min-height: 40px; padding: 0 16px; font-size: 0.875rem;">Perfil / Inicio</button>
     </nav>
   </header>
 
@@ -223,27 +403,27 @@
 
     <section style="flex: 1 1 410px; min-width: 0; display: flex; flex-direction: column; gap: 18px;">
       <div>
-        <h1 style="margin: 0; font-size: 36px; line-height: 1.15; letter-spacing: -0.02em;">Consulta y da seguimiento a las vacunas de tu familia</h1>
-        <p style="margin: 10px 0 0; font-size: 16.5px; color: #444;">
+        <h1 style="margin: 0; font-size: 2.25rem; line-height: 1.15; letter-spacing: -0.02em;">Consulta y da seguimiento a las vacunas de tu familia</h1>
+        <p class="texto-suave" style="margin: 10px 0 0; font-size: 1.03rem;">
           Ingresa la fecha de nacimiento para asignar automáticamente la Cartilla Nacional de Salud correspondiente, marcar cada dosis con su mes y fecha de aplicación, y validar límites de edad.
         </p>
       </div>
 
       <form id="registroForm" class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 16px;">
-        <h2 style="margin: 0; font-size: 20px; border-bottom: 1px solid #e5e7eb; padding-bottom: 10px;">Registrar a una persona</h2>
+        <h2 class="borde-inferior" style="margin: 0; font-size: 1.25rem; padding-bottom: 10px;">Registrar a una persona</h2>
 
         <div style="display: flex; flex-direction: column; gap: 6px;">
-          <label for="nombre" style="font-size: 14.5px; font-weight: 700;">Nombre o apodo</label>
+          <label for="nombre" style="font-size: 0.9rem; font-weight: 700;">Nombre o apodo</label>
           <input id="nombre" type="text" required placeholder="Ej. Sofía" class="input-control">
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 6px;">
-          <label for="nacimiento" style="font-size: 14.5px; font-weight: 700;">Fecha de nacimiento</label>
+          <label for="nacimiento" style="font-size: 0.9rem; font-weight: 700;">Fecha de nacimiento</label>
           <input id="nacimiento" type="date" required class="input-control">
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 6px;">
-          <label for="sexoCartilla" style="font-size: 14.5px; font-weight: 700;">Cartilla de adulto (si aplica de 20 a 59 años)</label>
+          <label for="sexoCartilla" style="font-size: 0.9rem; font-weight: 700;">Cartilla de adulto (si aplica de 20 a 59 años)</label>
           <select id="sexoCartilla" class="input-control">
             <option value="hombre">Hombre (20 a 59 años)</option>
             <option value="mujer">Mujer (20 a 59 años)</option>
@@ -251,7 +431,7 @@
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 6px;">
-          <label for="relacion" style="font-size: 14.5px; font-weight: 700;">¿Quién es?</label>
+          <label for="relacion" style="font-size: 0.9rem; font-weight: 700;">¿Quién es?</label>
           <select id="relacion" class="input-control">
             <option value="Soy yo">Soy yo</option>
             <option value="Mi hija o hijo">Mi hija o hijo</option>
@@ -259,7 +439,7 @@
           </select>
         </div>
 
-        <button type="submit" class="btn-primario" style="min-height: 48px; padding: 0 20px; display: flex; align-items: center; justify-content: center; font-size: 16.5px; margin-top: 4px;">
+        <button type="submit" class="btn-primario" style="min-height: 48px; padding: 0 20px; display: flex; align-items: center; justify-content: center; font-size: 1.03rem; margin-top: 4px;">
           Guardar y Ver su Cartilla
         </button>
       </form>
@@ -267,8 +447,8 @@
 
     <section style="flex: 1 1 540px; min-width: 0; display: flex; flex-direction: column; gap: 16px;">
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-        <h2 style="margin: 0; font-size: 20px;">Perfiles en la Base de Datos</h2>
-        <span style="font-size: 13px; color: #555;">Sincronizado con Supabase</span>
+        <h2 style="margin: 0; font-size: 1.25rem;">Perfiles en la Base de Datos</h2>
+        <span class="texto-tenue" style="font-size: 0.8125rem;">Sincronizado con Supabase</span>
       </div>
       <div id="listaPerfiles" style="display: flex; flex-direction: column; gap: 16px;"></div>
     </section>
@@ -278,22 +458,22 @@
   <!-- VISTA 2: DETALLE DE CARTILLA Y TABLA DE VACUNAS -->
   <main id="vistaEstado" class="oculto" style="flex: 1; width: 100%; max-width: 1320px; margin: 0 auto; padding: 36px 32px; display: flex; flex-direction: column; gap: 22px;">
 
-    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 2px solid #222; padding-bottom: 16px;">
+    <div class="borde-principal" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 16px;">
       <div>
         <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
-          <button type="button" id="btnRegresar" class="btn-oscuro" style="padding: 8px 16px; font-size: 14px;">← Regresar a Perfiles</button>
-          <button type="button" id="btnEditarActual" class="btn-secundario" style="padding: 8px 16px; font-size: 14px;">Editar perfil</button>
+          <button type="button" id="btnRegresar" class="btn-oscuro" style="padding: 8px 16px; font-size: 0.875rem;">← Regresar a Perfiles</button>
+          <button type="button" id="btnEditarActual" class="btn-secundario" style="padding: 8px 16px; font-size: 0.875rem;">Editar perfil</button>
         </div>
-        <h1 id="detNombre" style="margin: 0; font-size: 30px;">Cartilla Nacional de Salud</h1>
-        <div id="detInfo" style="font-size: 15px; color: #555; margin-top: 4px;"></div>
+        <h1 id="detNombre" style="margin: 0; font-size: 1.875rem;">Cartilla Nacional de Salud</h1>
+        <div id="detInfo" class="texto-tenue" style="font-size: 0.9375rem; margin-top: 4px;"></div>
       </div>
-      <span id="detEtiqueta" class="badge" style="font-size: 14px; padding: 6px 14px;"></span>
+      <span id="detEtiqueta" class="badge" style="font-size: 0.875rem; padding: 6px 14px;"></span>
     </div>
 
     <div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 14px;">
       <div>
-        <h2 style="margin: 0 0 6px 0; font-size: 22px; color: #1f7a6d;">Esquema Oficial por Dosis, Mes de Aplicación y Límites de Edad</h2>
-        <p style="margin: 0; font-size: 14px; color: #555;">
+        <h2 style="margin: 0 0 6px 0; font-size: 1.375rem; color: #1f7a6d;">Esquema Oficial por Dosis, Mes de Aplicación y Límites de Edad</h2>
+        <p class="texto-tenue" style="margin: 0; font-size: 0.875rem;">
           Cada vacuna muestra sus cuadros por dosis con el mes/etapa de aplicación y, justo enfrente de cada cuadro, el campo para su <strong>fecha de aplicación</strong>. Si la persona ya rebasó la edad máxima hoy, se avisa que hoy ya no es posible aplicarla, pero puedes marcar la casilla e indicar la fecha si se aplicó antes de cumplir el límite.
         </p>
       </div>
@@ -320,24 +500,24 @@
   <!-- MODAL PARA EDITAR PERFIL -->
   <div id="modalEditar" class="modal-backdrop oculto" role="dialog" aria-modal="true" aria-labelledby="tituloModalEditar">
     <div class="modal-box">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid #e5e7eb; padding-bottom: 10px;">
-        <h2 id="tituloModalEditar" style="margin: 0; font-size: 20px;">Editar información del perfil</h2>
-        <button type="button" id="btnCerrarModal" class="btn-secundario" style="padding: 4px 10px; font-size: 13px;">✕</button>
+      <div class="borde-inferior" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px;">
+        <h2 id="tituloModalEditar" style="margin: 0; font-size: 1.25rem;">Editar información del perfil</h2>
+        <button type="button" id="btnCerrarModal" class="btn-secundario" style="padding: 4px 10px; font-size: 0.8125rem;">✕</button>
       </div>
 
       <form id="formEditarPerfil" style="display: flex; flex-direction: column; gap: 14px;">
         <div style="display: flex; flex-direction: column; gap: 5px;">
-          <label for="editNombre" style="font-size: 14px; font-weight: 700;">Nombre o apodo</label>
+          <label for="editNombre" style="font-size: 0.875rem; font-weight: 700;">Nombre o apodo</label>
           <input id="editNombre" type="text" required class="input-control">
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 5px;">
-          <label for="editNacimiento" style="font-size: 14px; font-weight: 700;">Fecha de nacimiento</label>
+          <label for="editNacimiento" style="font-size: 0.875rem; font-weight: 700;">Fecha de nacimiento</label>
           <input id="editNacimiento" type="date" required class="input-control">
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 5px;">
-          <label for="editSexoCartilla" style="font-size: 14px; font-weight: 700;">Cartilla de adulto (si aplica de 20 a 59 años)</label>
+          <label for="editSexoCartilla" style="font-size: 0.875rem; font-weight: 700;">Cartilla de adulto (si aplica de 20 a 59 años)</label>
           <select id="editSexoCartilla" class="input-control">
             <option value="hombre">Hombre (20 a 59 años)</option>
             <option value="mujer">Mujer (20 a 59 años)</option>
@@ -345,7 +525,7 @@
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 5px;">
-          <label for="editRelacion" style="font-size: 14px; font-weight: 700;">¿Quién es?</label>
+          <label for="editRelacion" style="font-size: 0.875rem; font-weight: 700;">¿Quién es?</label>
           <select id="editRelacion" class="input-control">
             <option value="Soy yo">Soy yo</option>
             <option value="Mi hija o hijo">Mi hija o hijo</option>
@@ -354,8 +534,8 @@
         </div>
 
         <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px;">
-          <button type="button" id="btnCancelarEdicion" class="btn-secundario" style="padding: 9px 16px; font-size: 14px;">Cancelar</button>
-          <button type="submit" class="btn-primario" style="padding: 9px 18px; font-size: 14px;">Guardar cambios</button>
+          <button type="button" id="btnCancelarEdicion" class="btn-secundario" style="padding: 9px 16px; font-size: 0.875rem;">Cancelar</button>
+          <button type="submit" class="btn-primario" style="padding: 9px 18px; font-size: 0.875rem;">Guardar cambios</button>
         </div>
       </form>
     </div>
@@ -366,14 +546,62 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   const SUPABASE_URL = 'https://rboxkooqjuanlemuntci.supabase.co';
-  const SUPABASE_KEY = 'sb_publishable_r83PNEATPrNnTIFnEn_YZQ_lJTybzup';
+  const SUPABASE_KEY = 'PEGA_AQUI_TU_PUBLISHABLE_KEY';
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // TAMAÑO DE LETRA Y MODO OSCURO
+  var TAMANOS_LETRA = {
+    menor: { px: '14px', btnId: 'btnLetraMenor' },
+    normal: { px: '16px', btnId: 'btnLetraNormal' },
+    mayor: { px: '19px', btnId: 'btnLetraMayor' }
+  };
+
+  function aplicarTamanoLetra(modo) {
+    var cfg = TAMANOS_LETRA[modo] ? modo : 'normal';
+    document.documentElement.style.fontSize = TAMANOS_LETRA[cfg].px;
+    try { localStorage.setItem('miCartilla_fontSize', cfg); } catch (e) {}
+
+    Object.keys(TAMANOS_LETRA).forEach(function (key) {
+      var btn = document.getElementById(TAMANOS_LETRA[key].btnId);
+      if (btn) {
+        if (key === cfg) btn.classList.add('activo');
+        else btn.classList.remove('activo');
+      }
+    });
+  }
+
+  function aplicarModoOscuro(activo) {
+    document.body.classList.toggle('modo-oscuro', Boolean(activo));
+    var btn = document.getElementById('btnModoOscuro');
+    if (btn) {
+      btn.textContent = activo ? 'Modo claro' : 'Modo oscuro';
+    }
+    try { localStorage.setItem('miCartilla_darkMode', activo ? '1' : '0'); } catch (e) {}
+  }
+
+  (function inicializarPreferenciasVisuales() {
+    var tamGuardado = 'normal';
+    var oscuroGuardado = false;
+    try {
+      tamGuardado = localStorage.getItem('miCartilla_fontSize') || 'normal';
+      oscuroGuardado = localStorage.getItem('miCartilla_darkMode') === '1';
+    } catch (e) {}
+    aplicarTamanoLetra(tamGuardado);
+    aplicarModoOscuro(oscuroGuardado);
+  })();
+
+  document.getElementById('btnLetraMenor').addEventListener('click', function () { aplicarTamanoLetra('menor'); });
+  document.getElementById('btnLetraNormal').addEventListener('click', function () { aplicarTamanoLetra('normal'); });
+  document.getElementById('btnLetraMayor').addEventListener('click', function () { aplicarTamanoLetra('mayor'); });
+  document.getElementById('btnModoOscuro').addEventListener('click', function () {
+    aplicarModoOscuro(!document.body.classList.contains('modo-oscuro'));
+  });
 
   function setEstadoSync(texto, esError) {
     var el = document.getElementById('estadoSync');
     if (!el) return;
     el.textContent = texto;
-    el.style.color = esError ? '#991b1b' : '#1f5f56';
+    el.style.color = esError ? '#f87171' : '';
   }
 
   function evalLimiteHoy(edadObj, tipoLimite) {
@@ -1012,7 +1240,7 @@
 
     var elemEtiqueta = document.getElementById('detEtiqueta');
     elemEtiqueta.textContent = perfil.info.etiqueta;
-    elemEtiqueta.style.cssText = perfil.info.estilo + ' font-size: 14px; font-weight: 700; padding: 6px 14px; border-radius: 20px;';
+    elemEtiqueta.style.cssText = perfil.info.estilo + ' font-size: 0.875rem; font-weight: 700; padding: 6px 14px; border-radius: 20px;';
 
     var cuerpoTabla = document.getElementById('tablaVacunasCuerpo');
     cuerpoTabla.innerHTML = '';
@@ -1036,7 +1264,7 @@
 
       var tdLimite = document.createElement('td');
       var divLimTexto = document.createElement('div');
-      divLimTexto.style.cssText = 'margin-bottom: 6px; color: #333;';
+      divLimTexto.style.cssText = 'margin-bottom: 6px;';
       divLimTexto.textContent = vacunaObj.limiteTexto;
 
       var spanLimBadge = document.createElement('span');
@@ -1224,11 +1452,12 @@
 
     var infoDiv = document.createElement('div');
     var nombreDiv = document.createElement('div');
-    nombreDiv.style.cssText = 'font-size: 20px; font-weight: 700;';
+    nombreDiv.style.cssText = 'font-size: 1.25rem; font-weight: 700;';
     nombreDiv.textContent = perfil.nombre;
 
     var subDiv = document.createElement('div');
-    subDiv.style.cssText = 'font-size: 14px; color: #555;';
+    subDiv.className = 'texto-tenue';
+    subDiv.style.cssText = 'font-size: 0.875rem;';
     subDiv.textContent = 'Edad: ' + edadHoy.etiquetaCorta + ' | Relación: ' + perfil.relacion;
 
     infoDiv.appendChild(nombreDiv);
@@ -1243,10 +1472,11 @@
     top.appendChild(badge);
 
     var hr = document.createElement('hr');
-    hr.style.cssText = 'border: none; border-top: 1px solid #e5e7eb; margin: 0;';
+    hr.className = 'separador-hr';
 
     var desc = document.createElement('div');
-    desc.style.cssText = 'font-size: 13.5px; color: #444;';
+    desc.className = 'texto-suave';
+    desc.style.cssText = 'font-size: 0.84375rem;';
     desc.textContent = perfil.info.resumen;
 
     var acciones = document.createElement('div');
@@ -1255,7 +1485,7 @@
     var btnEditar = document.createElement('button');
     btnEditar.type = 'button';
     btnEditar.className = 'btn-secundario';
-    btnEditar.style.cssText = 'padding: 7px 13px; font-size: 13px;';
+    btnEditar.style.cssText = 'padding: 7px 13px; font-size: 0.8125rem;';
     btnEditar.textContent = 'Editar';
     btnEditar.addEventListener('click', function () {
       abrirModalEditar(perfil.id);
@@ -1264,7 +1494,7 @@
     var btnEliminar = document.createElement('button');
     btnEliminar.type = 'button';
     btnEliminar.className = 'btn-peligro';
-    btnEliminar.style.cssText = 'padding: 7px 13px; font-size: 13px;';
+    btnEliminar.style.cssText = 'padding: 7px 13px; font-size: 0.8125rem;';
     btnEliminar.textContent = 'Eliminar';
     btnEliminar.addEventListener('click', function () {
       eliminarPerfil(perfil.id);
@@ -1273,7 +1503,7 @@
     var btnVer = document.createElement('button');
     btnVer.type = 'button';
     btnVer.className = 'btn-primario';
-    btnVer.style.cssText = 'padding: 7px 15px; font-size: 13px;';
+    btnVer.style.cssText = 'padding: 7px 15px; font-size: 0.8125rem;';
     btnVer.textContent = 'Ver Estado';
     btnVer.addEventListener('click', function () {
       verEstadoDetallado(perfil.id);
@@ -1296,8 +1526,8 @@
 
     if (perfiles.length === 0) {
       var vacio = document.createElement('div');
-      vacio.className = 'card';
-      vacio.style.cssText = 'text-align: center; color: #555; font-size: 14.5px;';
+      vacio.className = 'card texto-tenue';
+      vacio.style.cssText = 'text-align: center; font-size: 0.9rem;';
       vacio.textContent = 'No hay perfiles registrados. Usa el formulario de la izquierda para agregar a una persona.';
       contenedor.appendChild(vacio);
       return;
